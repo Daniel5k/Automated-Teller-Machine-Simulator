@@ -5,15 +5,17 @@
 # close: Stop the Loop
 # Authenticate a user using his name and pin number
 
-database = [{
+database = {
+       "100" : {
     "name" : 'Daniel',
     "pin" : 1234,
     "starting_amount" : 0.00},
-    {
+    "101" : {
       "name" : 'Daniels',
-    "pin" : 1234,
+    "pin" : 1224,
     "starting_amount" : 0.00  
-    }] 
+    }
+}
 
 class Users:
     def __init__(self):
@@ -67,30 +69,47 @@ user = ATM("Daniel", 100,200)
 
 
 def select_option():
-    while True:
-            print("Welcome to the ATM!")
-            print("1. Check Balance \n \
-            2. Deposit \n \
-            3. Withdraw \n \
-            4. Exit \n ")
-            chosen_option = input("Please choose an option: ")
-            if chosen_option == "1":
-                print('Checking balance')
-                print(f'Your balance is: {user.balance()}')
-            elif chosen_option == "2":
-                amount_to_deposit = int(input("Enter the amount to deposit: "))
-                print(user.deposit(amount_to_deposit))
-                print(f"You have successfully deposited {amount_to_deposit} into your account")
-            elif chosen_option == "3":
-                amount_to_withdraw = int(input("Enter the amount to withdraw: "))
-                user.withdraw(amount_to_withdraw)
-                print(f"You have successfully withdrawn {amount_to_withdraw} from your account")
-            elif chosen_option == "4":
-                print("logging off")
-                break
-            else:
-                print("Invalid option, try again!!")
-                select_option()
+    print("Welcome to your dashboard!")
+    print("1. Check Balance \n2. Deposit \n3. Withdraw \n4. Exit \n ")
+    chosen_option = input("Please choose an option: ")
+    return chosen_option
 
-select_option()
+def atm_in_operation():
+    if authenticate:
+        chosen_option = select_option()
+        print(chosen_option)
+        if chosen_option == "1":
+            print('Checking balance')
+            print(f'Your balance is: {user.balance()}')
+        elif chosen_option == "2":
+            amount_to_deposit = int(input("Enter the amount to deposit: "))
+            print(user.deposit(amount_to_deposit))
+            print(f"You have successfully deposited {amount_to_deposit} into your account")
+        elif chosen_option == "3":
+            amount_to_withdraw = int(input("Enter the amount to withdraw: "))
+            user.withdraw(amount_to_withdraw)
+            print(f"You have successfully withdrawn {amount_to_withdraw} from your account")
+        elif chosen_option == "4":
+            print("logging off")
+        else:
+            print("Invalid option, try again!!")
+            select_option()
+
+def authenticate():
+        username = input("Enter your account number: ")
+        pin = int(input("Enter your PIN: "))
+        if database[username]["pin"] == pin:
+            print("Grant access")
+            atm_in_operation()
+            
+        else:
+            print("Invalid credentials")
+
+def login_page():
+    print("Welcome to the ATM!")
+    print("Login")
+    authenticate()
+
+login_page()
+
 
