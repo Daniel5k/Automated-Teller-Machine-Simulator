@@ -5,6 +5,8 @@
 # close: Stop the Loop
 # Authenticate a user using his name and pin number
 
+
+
 database = {
        "100" : {
     "name" : 'Daniel',
@@ -19,29 +21,16 @@ database = {
 
 class Users:
     def __init__(self):
-        self.user_details = [] 
+        pass
     
     def new_user(self):
-        while True:
-            name = input("Enter a name for the account: ")
-            if name in [x["name"] for x in database]:
-                print("Account already existing!!")
-            else: 
-                pin = int(input('Enter a pin for the new account: '))
-                user_details = {}            
-                user_details['name'] = name
-                user_details['pin'] = pin
-                user_details['starting_amount'] = 0.00
-                database.append(user_details)
-                print(f'An account has been created for you {name}')
         
+        pass
+
     def authenticate(self, name):
         user = self.user_details.get(name)
         print(user)
-        # if x["name"] == "Daniel" and x["pin"] == 134:
-        #     print(f'Welcome back, {x["name"]}')
-        # else: 
-        #     print("Invalid Login Details")
+        
         pass
 
 
@@ -75,7 +64,7 @@ def select_option():
     return chosen_option
 
 def atm_in_operation():
-    if authenticate:
+    
         chosen_option = select_option()
         print(chosen_option)
         if chosen_option == "1":
@@ -96,19 +85,29 @@ def atm_in_operation():
             select_option()
 
 def authenticate():
-        username = input("Enter your account number: ")
-        pin = int(input("Enter your PIN: "))
-        if database[username]["pin"] == pin:
-            print("Grant access")
-            atm_in_operation()
-            
-        else:
-            print("Invalid credentials")
+    username = input("Enter your account number: ")
+    pin = int(input("Enter your PIN: "))
+    if username in database and database[username]["pin"] == pin: 
+        print("Grant access")
+        atm_in_operation()
+    else:
+        print("Invalid credentials")
 
 def login_page():
     print("Welcome to the ATM!")
-    print("Login")
-    authenticate()
+    for index, value in enumerate(login_option, start = 1):
+        print(f"{index}. {value}")
+    option = input("Choose an Option: ")
+    if option == "1":
+        authenticate()
+
+    elif option == "2":
+        print("Accounts can't be created at the moment")
+    else:
+        
+        return
+login_option = ["Login", "Create an account", "Exit"]
+
 
 login_page()
 
